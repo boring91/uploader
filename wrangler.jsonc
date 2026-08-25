@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uploader",
+  "main": "index.ts",
+  "compatibility_date": "2026-08-25",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "files.agents.mnm91.com",
+      "custom_domain": true
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "uploader"
+    }
+  ],
+  "secrets": {
+    "required": ["FILE_HOST_TOKEN"]
+  }
+}
